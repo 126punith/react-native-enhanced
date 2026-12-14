@@ -18,8 +18,6 @@ namespace margelo::nitro::pdfjsi { class HybridPdfCacheSpec; }
 namespace margelo::nitro::pdfjsi { class HybridPdfDocumentSpec; }
 // Forward declaration of `HybridPdfLibrarySpec` to properly resolve imports.
 namespace margelo::nitro::pdfjsi { class HybridPdfLibrarySpec; }
-// Forward declaration of `ImageFormat` to properly resolve imports.
-namespace margelo::nitro::pdfjsi { enum class ImageFormat; }
 // Forward declaration of `InkStroke` to properly resolve imports.
 namespace margelo::nitro::pdfjsi { struct InkStroke; }
 // Forward declaration of `OutlineItem` to properly resolve imports.
@@ -40,6 +38,8 @@ namespace margelo::nitro::pdfjsi { struct PdfCacheStats; }
 namespace margelo::nitro::pdfjsi { struct PdfDownloadsTarget; }
 // Forward declaration of `PdfFormField` to properly resolve imports.
 namespace margelo::nitro::pdfjsi { struct PdfFormField; }
+// Forward declaration of `PdfImageFormat` to properly resolve imports.
+namespace margelo::nitro::pdfjsi { enum class PdfImageFormat; }
 // Forward declaration of `PdfPermissions` to properly resolve imports.
 namespace margelo::nitro::pdfjsi { struct PdfPermissions; }
 // Forward declaration of `PdfPoint` to properly resolve imports.
@@ -71,7 +71,6 @@ namespace NitroPdfJsi { class HybridPdfLibrarySpec_cxx; }
 #include "HybridPdfCacheSpec.hpp"
 #include "HybridPdfDocumentSpec.hpp"
 #include "HybridPdfLibrarySpec.hpp"
-#include "ImageFormat.hpp"
 #include "InkStroke.hpp"
 #include "OutlineItem.hpp"
 #include "PageMetrics.hpp"
@@ -82,6 +81,7 @@ namespace NitroPdfJsi { class HybridPdfLibrarySpec_cxx; }
 #include "PdfCacheStats.hpp"
 #include "PdfDownloadsTarget.hpp"
 #include "PdfFormField.hpp"
+#include "PdfImageFormat.hpp"
 #include "PdfPermissions.hpp"
 #include "PdfPoint.hpp"
 #include "PdfRect.hpp"
@@ -652,18 +652,18 @@ namespace margelo::nitro::pdfjsi::bridge::swift {
     return Func_void_RenderedImage_Wrapper(std::move(value));
   }
   
-  // pragma MARK: std::optional<ImageFormat>
+  // pragma MARK: std::optional<PdfImageFormat>
   /**
-   * Specialized version of `std::optional<ImageFormat>`.
+   * Specialized version of `std::optional<PdfImageFormat>`.
    */
-  using std__optional_ImageFormat_ = std::optional<ImageFormat>;
-  inline std::optional<ImageFormat> create_std__optional_ImageFormat_(const ImageFormat& value) noexcept {
-    return std::optional<ImageFormat>(value);
+  using std__optional_PdfImageFormat_ = std::optional<PdfImageFormat>;
+  inline std::optional<PdfImageFormat> create_std__optional_PdfImageFormat_(const PdfImageFormat& value) noexcept {
+    return std::optional<PdfImageFormat>(value);
   }
-  inline bool has_value_std__optional_ImageFormat_(const std::optional<ImageFormat>& optional) noexcept {
+  inline bool has_value_std__optional_PdfImageFormat_(const std::optional<PdfImageFormat>& optional) noexcept {
     return optional.has_value();
   }
-  inline ImageFormat get_std__optional_ImageFormat_(const std::optional<ImageFormat>& optional) noexcept {
+  inline PdfImageFormat get_std__optional_PdfImageFormat_(const std::optional<PdfImageFormat>& optional) noexcept {
     return optional.value();
   }
   

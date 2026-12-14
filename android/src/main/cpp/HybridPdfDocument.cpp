@@ -49,7 +49,7 @@ RenderRequest requestFrom(const std::optional<RenderOptions>& options) {
     request.maxWidth = positive(options->maxWidth).value_or(0);
     request.maxHeight = positive(options->maxHeight).value_or(0);
     request.scale = positive(options->scale).value_or(2);
-    request.png = options->format.has_value() && *options->format == ImageFormat::PNG;
+    request.png = options->format.has_value() && *options->format == PdfImageFormat::PNG;
     request.quality = qualityOf(options->quality);
     request.background = parseColor(options->background.value_or(""), 0xFFFFFFFF);
     request.outputPath = options->outputPath.value_or("");
@@ -126,7 +126,7 @@ std::shared_ptr<Promise<std::vector<RenderedImage>>> HybridPdfDocument::renderTh
     if (options.has_value()) {
         base.maxWidth = positive(options->maxWidth).value_or(0);
         base.maxHeight = positive(options->maxHeight).value_or(0);
-        base.png = options->format.has_value() && *options->format == ImageFormat::PNG;
+        base.png = options->format.has_value() && *options->format == PdfImageFormat::PNG;
         base.quality = qualityOf(options->quality);
         base.background = parseColor(options->background.value_or(""), 0xFFFFFFFF);
         outputDir = normalizePdfPath(options->outputDir.value_or(""));

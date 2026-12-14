@@ -22,8 +22,6 @@ namespace margelo::nitro::pdfjsi { class HybridPdfCacheSpec; }
 namespace margelo::nitro::pdfjsi { class HybridPdfDocumentSpec; }
 // Forward declaration of `HybridPdfLibrarySpec` to properly resolve imports.
 namespace margelo::nitro::pdfjsi { class HybridPdfLibrarySpec; }
-// Forward declaration of `ImageFormat` to properly resolve imports.
-namespace margelo::nitro::pdfjsi { enum class ImageFormat; }
 // Forward declaration of `InkStroke` to properly resolve imports.
 namespace margelo::nitro::pdfjsi { struct InkStroke; }
 // Forward declaration of `KB16Support` to properly resolve imports.
@@ -50,6 +48,8 @@ namespace margelo::nitro::pdfjsi { struct PdfDownloadRequest; }
 namespace margelo::nitro::pdfjsi { struct PdfDownloadsTarget; }
 // Forward declaration of `PdfFormField` to properly resolve imports.
 namespace margelo::nitro::pdfjsi { struct PdfFormField; }
+// Forward declaration of `PdfImageFormat` to properly resolve imports.
+namespace margelo::nitro::pdfjsi { enum class PdfImageFormat; }
 // Forward declaration of `PdfPermissions` to properly resolve imports.
 namespace margelo::nitro::pdfjsi { struct PdfPermissions; }
 // Forward declaration of `PdfPoint` to properly resolve imports.
@@ -75,7 +75,6 @@ namespace margelo::nitro::pdfjsi { struct ThumbnailOptions; }
 #include "HybridPdfCacheSpec.hpp"
 #include "HybridPdfDocumentSpec.hpp"
 #include "HybridPdfLibrarySpec.hpp"
-#include "ImageFormat.hpp"
 #include "InkStroke.hpp"
 #include "KB16Support.hpp"
 #include "OutlineItem.hpp"
@@ -89,6 +88,7 @@ namespace margelo::nitro::pdfjsi { struct ThumbnailOptions; }
 #include "PdfDownloadRequest.hpp"
 #include "PdfDownloadsTarget.hpp"
 #include "PdfFormField.hpp"
+#include "PdfImageFormat.hpp"
 #include "PdfPermissions.hpp"
 #include "PdfPoint.hpp"
 #include "PdfRect.hpp"

@@ -11,6 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Android: if the default GitHub Releases PDFium asset is missing or temporarily unavailable, the Gradle download task now falls back to the npm tarball mirror that contains the same `r1` binaries, then verifies each ABI's `libpdfn.so` SHA-256 before building. Existing `pdfJsiPdfiumDir` and `pdfJsiPdfiumUrl` overrides still take precedence.
 
+## [6.2.2] - 2026-12-14
+
+### Fixed
+
+- iOS: the build no longer fails with "'ImageFormat.hpp' file not found" when the app also uses `react-native-nitro-image` (for example through `react-native-vision-camera`) ([#47](https://github.com/126punith/react-native-pdf-jsi/issues/47)). Both packages generated a public header named `ImageFormat.hpp`, so Xcode's header map sent our quoted include to the other package. The Nitro union is now `PdfImageFormat` and generates `PdfImageFormat.hpp`. The exported TypeScript type `ImageFormat` is unchanged, and `PdfImageFormat` is exported as well. Run `pod install` again after upgrading.
+
 ## [6.1.1] - 2026-10-28
 
 ### Fixed

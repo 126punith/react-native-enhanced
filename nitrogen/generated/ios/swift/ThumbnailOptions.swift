@@ -18,7 +18,7 @@ public extension ThumbnailOptions {
   /**
    * Create a new instance of `ThumbnailOptions`.
    */
-  init(pages: [Double]?, maxWidth: Double?, maxHeight: Double?, format: ImageFormat?, quality: Double?, background: String?, outputDir: String?) {
+  init(pages: [Double]?, maxWidth: Double?, maxHeight: Double?, format: PdfImageFormat?, quality: Double?, background: String?, outputDir: String?) {
     self.init({ () -> bridge.std__optional_std__vector_double__ in
       if let __unwrappedValue = pages {
         return bridge.create_std__optional_std__vector_double__({ () -> bridge.std__vector_double_ in
@@ -43,9 +43,9 @@ public extension ThumbnailOptions {
       } else {
         return .init()
       }
-    }(), { () -> bridge.std__optional_ImageFormat_ in
+    }(), { () -> bridge.std__optional_PdfImageFormat_ in
       if let __unwrappedValue = format {
-        return bridge.create_std__optional_ImageFormat_(__unwrappedValue)
+        return bridge.create_std__optional_PdfImageFormat_(__unwrappedValue)
       } else {
         return .init()
       }
@@ -107,7 +107,7 @@ public extension ThumbnailOptions {
   }
   
   @inline(__always)
-  var format: ImageFormat? {
+  var format: PdfImageFormat? {
     return self.__format.value
   }
   

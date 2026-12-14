@@ -28,11 +28,11 @@
 #error NitroModules cannot be found! Are you sure you installed NitroModules properly?
 #endif
 
-// Forward declaration of `ImageFormat` to properly resolve imports.
-namespace margelo::nitro::pdfjsi { enum class ImageFormat; }
+// Forward declaration of `PdfImageFormat` to properly resolve imports.
+namespace margelo::nitro::pdfjsi { enum class PdfImageFormat; }
 
 #include <optional>
-#include "ImageFormat.hpp"
+#include "PdfImageFormat.hpp"
 #include <string>
 
 namespace margelo::nitro::pdfjsi {
@@ -45,14 +45,14 @@ namespace margelo::nitro::pdfjsi {
     std::optional<double> maxWidth     SWIFT_PRIVATE;
     std::optional<double> maxHeight     SWIFT_PRIVATE;
     std::optional<double> scale     SWIFT_PRIVATE;
-    std::optional<ImageFormat> format     SWIFT_PRIVATE;
+    std::optional<PdfImageFormat> format     SWIFT_PRIVATE;
     std::optional<double> quality     SWIFT_PRIVATE;
     std::optional<std::string> background     SWIFT_PRIVATE;
     std::optional<std::string> outputPath     SWIFT_PRIVATE;
 
   public:
     RenderOptions() = default;
-    explicit RenderOptions(std::optional<double> maxWidth, std::optional<double> maxHeight, std::optional<double> scale, std::optional<ImageFormat> format, std::optional<double> quality, std::optional<std::string> background, std::optional<std::string> outputPath): maxWidth(maxWidth), maxHeight(maxHeight), scale(scale), format(format), quality(quality), background(background), outputPath(outputPath) {}
+    explicit RenderOptions(std::optional<double> maxWidth, std::optional<double> maxHeight, std::optional<double> scale, std::optional<PdfImageFormat> format, std::optional<double> quality, std::optional<std::string> background, std::optional<std::string> outputPath): maxWidth(maxWidth), maxHeight(maxHeight), scale(scale), format(format), quality(quality), background(background), outputPath(outputPath) {}
 
   public:
     friend bool operator==(const RenderOptions& lhs, const RenderOptions& rhs) = default;
@@ -71,7 +71,7 @@ namespace margelo::nitro {
         JSIConverter<std::optional<double>>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "maxWidth"))),
         JSIConverter<std::optional<double>>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "maxHeight"))),
         JSIConverter<std::optional<double>>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "scale"))),
-        JSIConverter<std::optional<margelo::nitro::pdfjsi::ImageFormat>>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "format"))),
+        JSIConverter<std::optional<margelo::nitro::pdfjsi::PdfImageFormat>>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "format"))),
         JSIConverter<std::optional<double>>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "quality"))),
         JSIConverter<std::optional<std::string>>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "background"))),
         JSIConverter<std::optional<std::string>>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "outputPath")))
@@ -82,7 +82,7 @@ namespace margelo::nitro {
       obj.setProperty(runtime, PropNameIDCache::get(runtime, "maxWidth"), JSIConverter<std::optional<double>>::toJSI(runtime, arg.maxWidth));
       obj.setProperty(runtime, PropNameIDCache::get(runtime, "maxHeight"), JSIConverter<std::optional<double>>::toJSI(runtime, arg.maxHeight));
       obj.setProperty(runtime, PropNameIDCache::get(runtime, "scale"), JSIConverter<std::optional<double>>::toJSI(runtime, arg.scale));
-      obj.setProperty(runtime, PropNameIDCache::get(runtime, "format"), JSIConverter<std::optional<margelo::nitro::pdfjsi::ImageFormat>>::toJSI(runtime, arg.format));
+      obj.setProperty(runtime, PropNameIDCache::get(runtime, "format"), JSIConverter<std::optional<margelo::nitro::pdfjsi::PdfImageFormat>>::toJSI(runtime, arg.format));
       obj.setProperty(runtime, PropNameIDCache::get(runtime, "quality"), JSIConverter<std::optional<double>>::toJSI(runtime, arg.quality));
       obj.setProperty(runtime, PropNameIDCache::get(runtime, "background"), JSIConverter<std::optional<std::string>>::toJSI(runtime, arg.background));
       obj.setProperty(runtime, PropNameIDCache::get(runtime, "outputPath"), JSIConverter<std::optional<std::string>>::toJSI(runtime, arg.outputPath));
@@ -99,7 +99,7 @@ namespace margelo::nitro {
       if (!JSIConverter<std::optional<double>>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "maxWidth")))) return false;
       if (!JSIConverter<std::optional<double>>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "maxHeight")))) return false;
       if (!JSIConverter<std::optional<double>>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "scale")))) return false;
-      if (!JSIConverter<std::optional<margelo::nitro::pdfjsi::ImageFormat>>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "format")))) return false;
+      if (!JSIConverter<std::optional<margelo::nitro::pdfjsi::PdfImageFormat>>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "format")))) return false;
       if (!JSIConverter<std::optional<double>>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "quality")))) return false;
       if (!JSIConverter<std::optional<std::string>>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "background")))) return false;
       if (!JSIConverter<std::optional<std::string>>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "outputPath")))) return false;

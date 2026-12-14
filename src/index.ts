@@ -70,7 +70,7 @@ export type {
   PdfPoint,
   PdfRect,
   SearchResult,
-  ImageFormat,
+  PdfImageFormat,
   RenderOptions,
   ThumbnailOptions,
   RenderedImage,
@@ -85,6 +85,11 @@ export type {
   SaveOptions,
   OutlineItem,
 } from './specs/PdfLibrary.nitro';
+
+import type { PdfImageFormat as NitroPdfImageFormat } from './specs/PdfLibrary.nitro';
+
+/** Alias of `PdfImageFormat`, kept under its original name. */
+export type ImageFormat = NitroPdfImageFormat;
 
 export { default as PDFCompressor, CompressionPreset, CompressionLevel } from './PDFCompressor';
 export { default as PDFText } from './PDFText';

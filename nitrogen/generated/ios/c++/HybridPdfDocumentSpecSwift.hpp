@@ -22,8 +22,8 @@ namespace margelo::nitro::pdfjsi { struct OutlineItem; }
 namespace margelo::nitro::pdfjsi { struct RenderedImage; }
 // Forward declaration of `RenderOptions` to properly resolve imports.
 namespace margelo::nitro::pdfjsi { struct RenderOptions; }
-// Forward declaration of `ImageFormat` to properly resolve imports.
-namespace margelo::nitro::pdfjsi { enum class ImageFormat; }
+// Forward declaration of `PdfImageFormat` to properly resolve imports.
+namespace margelo::nitro::pdfjsi { enum class PdfImageFormat; }
 // Forward declaration of `ThumbnailOptions` to properly resolve imports.
 namespace margelo::nitro::pdfjsi { struct ThumbnailOptions; }
 // Forward declaration of `SearchResult` to properly resolve imports.
@@ -60,7 +60,7 @@ namespace margelo::nitro::pdfjsi { struct PdfPermissions; }
 #include "RenderedImage.hpp"
 #include "RenderOptions.hpp"
 #include <optional>
-#include "ImageFormat.hpp"
+#include "PdfImageFormat.hpp"
 #include "ThumbnailOptions.hpp"
 #include "SearchResult.hpp"
 #include "PdfRect.hpp"

@@ -18,7 +18,7 @@ public extension RenderOptions {
   /**
    * Create a new instance of `RenderOptions`.
    */
-  init(maxWidth: Double?, maxHeight: Double?, scale: Double?, format: ImageFormat?, quality: Double?, background: String?, outputPath: String?) {
+  init(maxWidth: Double?, maxHeight: Double?, scale: Double?, format: PdfImageFormat?, quality: Double?, background: String?, outputPath: String?) {
     self.init({ () -> bridge.std__optional_double_ in
       if let __unwrappedValue = maxWidth {
         return bridge.create_std__optional_double_(__unwrappedValue)
@@ -37,9 +37,9 @@ public extension RenderOptions {
       } else {
         return .init()
       }
-    }(), { () -> bridge.std__optional_ImageFormat_ in
+    }(), { () -> bridge.std__optional_PdfImageFormat_ in
       if let __unwrappedValue = format {
-        return bridge.create_std__optional_ImageFormat_(__unwrappedValue)
+        return bridge.create_std__optional_PdfImageFormat_(__unwrappedValue)
       } else {
         return .init()
       }
@@ -101,7 +101,7 @@ public extension RenderOptions {
   }
   
   @inline(__always)
-  var format: ImageFormat? {
+  var format: PdfImageFormat? {
     return self.__format.value
   }
   

@@ -33,7 +33,12 @@ export interface SearchResult {
   rect: PdfRect;
 }
 
-export type ImageFormat = 'jpeg' | 'png';
+/**
+ * Prefixed so the generated `PdfImageFormat.hpp` cannot collide with the
+ * `ImageFormat.hpp` of other Nitro modules (for example react-native-nitro-image).
+ * Exported as `ImageFormat` from the package entry point.
+ */
+export type PdfImageFormat = 'jpeg' | 'png';
 
 export interface RenderOptions {
   /** Largest width of the image in pixels. The aspect ratio is kept. */
@@ -42,7 +47,7 @@ export interface RenderOptions {
   maxHeight?: number;
   /** Pixels per PDF point when no size limit applies. Defaults to 2. */
   scale?: number;
-  format?: ImageFormat;
+  format?: PdfImageFormat;
   /** JPEG quality from 0 to 100. Defaults to 90. */
   quality?: number;
   /** Background colour as `#RRGGBB`. Defaults to white. */
@@ -56,7 +61,7 @@ export interface ThumbnailOptions {
   pages?: number[];
   maxWidth?: number;
   maxHeight?: number;
-  format?: ImageFormat;
+  format?: PdfImageFormat;
   quality?: number;
   background?: string;
   /** Directory for the images. Defaults to the library's render cache. */
